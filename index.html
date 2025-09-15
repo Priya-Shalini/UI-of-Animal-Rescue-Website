@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Footprints</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="https://tse3.mm.bing.net/th/id/OIP.LNf-ZYprRShLC6J8cbKg0wAAAA?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Footprints Logo" class="logo-img">
+                <h1>Footprints</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" id="home-link">Home</a></li>
+                    <li><a href="#" id="report-link">Report Animal</a></li>
+                    <li><a href="#" id="firstaid-link">First Aid Guide</a></li>
+                    <li><a href="#" id="login-link">Login/Register</a></li>
+                    <li><a href="#" id="profile-link" style="display: none;">My Profile</a></li>
+                    <li><a href="#" id="logout-link" style="display: none;">Logout</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Home Section -->
+        <section id="home-section" class="section active">
+            <div class="container">
+                <h2>Welcome to Footprints</h2>
+                <p>Help us save injured street animals by reporting them to nearby volunteers and veterinarians.</p>
+                
+                
+                <div class="stats">
+                    <div class="stat-card" id="animals-helped-card" >
+                        <h3>Animals Helped</h3>
+                        <p id="animals-helped">0</p>
+                    </div>
+                    <div class="stat-card" id="active-volunteers-card">
+                        <h3>Active Volunteers</h3>
+                        <p id="active-volunteers">0</p>
+                    </div>
+                    <div class="stat-card" id="reports-today-card">
+                        <h3>Reports Today</h3>
+                        <p id="reports-today">0</p>
+                    </div>
+                </div>
+
+                <div class="map-container">
+                    <div id="map"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Report Animal Section -->
+        <section id="report-section" class="section">
+            <div class="container">
+                <h2>Report an Injured Animal</h2>
+                <p>If you see an injured animal, please report it here so our volunteers can help.</p>
+                
+                <div class="report-form">
+                    <form id="animal-report-form">
+                        <div class="form-group">
+                            <label for="animal-type">Animal Type</label>
+                            <select id="animal-type" required>
+                                <option value="">Select Animal Type</option>
+                                <option value="dog">Dog</option>
+                                <option value="cat">Cat</option>
+                                <option value="bird">Bird</option>
+                                <option value="cow">Cow</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="injury-type">Type of Injury</label>
+                            <select id="injury-type" required>
+                                <option value="">Select Injury Type</option>
+                                <option value="wound">Wound</option>
+                                <option value="fracture">Fracture</option>
+                                <option value="sickness">Sickness</option>
+                                <option value="abuse">Abuse</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="animal-photo">Upload Photo</label>
+                            <input type="file" id="animal-photo" accept="image/*" required>
+                            <div id="photo-preview"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="location">Location</label>
+                            <input type="text" id="location" placeholder="Click on map or enter address" required>
+                            <button type="button" id="get-location-btn">Use Current Location</button>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="description">Additional Information</label>
+                            <textarea id="description" rows="4" placeholder="Provide any additional details about the animal's condition"></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="reporter-name">Your Name (Optional)</label>
+                            <input type="text" id="reporter-name" placeholder="Your name">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="reporter-contact">Your Contact (Optional)</label>
+                            <input type="text" id="reporter-contact" placeholder="Phone number or email">
+                        </div>
+                        
+                        <button type="submit" class="btn-primary">Submit Report</button>
+                    </form>
+                </div>
+                
+                <div class="map-container">
+                    <div id="report-map"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- First Aid Guide Section -->
+        <section id="firstaid-section" class="section">
+            <div class="container">
+                <h2>First Aid Guide for Stray Animals</h2>
+                <p>Learn how to provide basic first aid to injured street animals before professional help arrives.</p>
+                
+                <div class="firstaid-categories">
+                    <div class="category-card" id="dogs-card" data-category="dogs">
+                        <h3>Dogs</h3>
+                        <p>Common injuries and first aid for street dogs</p>
+                    </div>
+                    <div class="category-card" id="cats-card"data-category="cats">
+                        <h3>Cats</h3>
+                        <p>Common injuries and first aid for street cats</p>
+                    </div>
+                    <div class="category-card" id="birds-card" data-category="birds">
+                        <h3>Birds</h3>
+                        <p>Common injuries and first aid for birds</p>
+                    </div>
+                    <div class="category-card" id="others-card" data-category="general">
+                        <h3>General Care</h3>
+                        <p>General first aid tips for all animals</p>
+                    </div>
+                </div>
+                
+                <div id="firstaid-content" class="firstaid-content">
+                    <!-- Content will be loaded dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Login/Register Section -->
+        <section id="login-section" class="section">
+            <div class="container">
+                <div class="auth-container">
+                    <div class="auth-tabs">
+                        <button class="auth-tab active" data-tab="login">Login</button>
+                        <button class="auth-tab" data-tab="register">Register</button>
+                    </div>
+                    
+                    <!-- Login Form -->
+                    <div id="login-form" class="auth-form active">
+                        <h2>Login to Your Account</h2>
+                        <form id="login-user-form">
+                            <div class="form-group">
+                                <label for="login-email">Email</label>
+                                <input type="email" id="login-email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="login-password">Password</label>
+                                <input type="password" id="login-password" required>
+                            </div>
+                            <button type="submit" class="btn-primary">Login</button>
+                        </form>
+                    </div>
+                    
+                    <!-- Register Form -->
+                    <div id="register-form" class="auth-form">
+                        <h2>Create an Account</h2>
+                        <form id="register-user-form">
+                            <div class="form-group">
+                                <label for="register-name">Full Name</label>
+                                <input type="text" id="register-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="register-email">Email</label>
+                                <input type="email" id="register-email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="register-phone">Phone Number</label>
+                                <input type="tel" id="register-phone" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="register-password">Password</label>
+                                <input type="password" id="register-password" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="register-confirm-password">Confirm Password</label>
+                                <input type="password" id="register-confirm-password" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="register-user-type">I am a:</label>
+                                <select id="register-user-type" required>
+                                    <option value="">Select user type</option>
+                                    <option value="veterinarian">Veterinarian</option>
+                                    <option value="animal-rescuer">Animal Rescuer</option>
+                                    <option value="animal-lover">Animal Lover</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="register-experience">Years of Experience (if applicable)</label>
+                                <input type="number" id="register-experience" min="0">
+                            </div>
+                            <div class="form-group">
+                                <label for="register-qualification">Qualification/Certification (if applicable)</label>
+                                <input type="text" id="register-qualification">
+                            </div>
+                            <div class="form-group">
+                                <label for="register-address">Address</label>
+                                <textarea id="register-address" rows="2"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="register-radius">Service Radius (km)</label>
+                                <input type="number" id="register-radius" min="1" max="100" value="10">
+                            </div>
+                            <button type="submit" class="btn-primary">Register</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Section -->
+        <section id="profile-section" class="section">
+            <div class="container">
+                <h2>My Profile</h2>
+                
+                <div class="profile-container">
+                    <div class="profile-sidebar">
+                        <div class="profile-avatar">
+                            <img src="https://via.placeholder.com/150" alt="Profile Picture" id="profile-avatar-img">
+                            <button id="change-avatar-btn">Change Photo</button>
+                        </div>
+                        <div class="profile-info">
+                            <h3 id="profile-name">User Name</h3>
+                            <p id="profile-type">User Type</p>
+                            <div class="profile-rating">
+                                <span>Rating:</span>
+                                <div class="stars">
+                                    <span class="star">★</span>
+                                    <span class="star">★</span>
+                                    <span class="star">★</span>
+                                    <span class="star">★</span>
+                                    <span class="star">★</span>
+                                </div>
+                                <span id="profile-rating-value">0.0</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-main">
+                        <div class="profile-tabs">
+                            <button class="profile-tab active" data-tab="details">Personal Details</button>
+                            <button class="profile-tab" data-tab="reports">My Reports</button>
+                            <button class="profile-tab" data-tab="rescues">My Rescues</button>
+                            <button class="profile-tab" data-tab="rewards">Rewards</button>
+                        </div>
+                        
+                        <!-- Personal Details Tab -->
+                        <div id="profile-details" class="profile-tab-content active">
+                            <h3>Personal Details</h3>
+                            <form id="profile-details-form">
+                                <div class="form-group">
+                                    <label for="profile-name-input">Full Name</label>
+                                    <input type="text" id="profile-name-input">
+                                </div>
+                                <div class="form-group">
+                                    <label for="profile-email-input">Email</label>
+                                    <input type="email" id="profile-email-input" readonly>
+                                </div>
+                                <div class="form-group">
+                                    <label for="profile-phone-input">Phone Number</label>
+                                    <input type="tel" id="profile-phone-input">
+                                </div>
+                                <div class="form-group">
+                                    <label for="profile-type-input">User Type</label>
+                                    <select id="profile-type-input">
+                                        <option value="veterinarian">Veterinarian</option>
+                                        <option value="animal-rescuer">Animal Rescuer</option>
+                                        <option value="animal-lover">Animal Lover</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="profile-experience-input">Years of Experience</label>
+                                    <input type="number" id="profile-experience-input" min="0">
+                                </div>
+                                <div class="form-group">
+                                    <label for="profile-qualification-input">Qualification/Certification</label>
+                                    <input type="text" id="profile-qualification-input">
+                                </div>
+                                <div class="form-group">
+                                    <label for="profile-address-input">Address</label>
+                                    <textarea id="profile-address-input" rows="2"></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="profile-radius-input">Service Radius (km)</label>
+                                    <input type="number" id="profile-radius-input" min="1" max="100">
+                                </div>
+                                <button type="submit" class="btn-primary">Save Changes</button>
+                            </form>
+                        </div>
+                        
+                        <!-- My Reports Tab -->
+                        <div id="profile-reports" class="profile-tab-content">
+                            <h3>My Reports</h3>
+                            <div id="user-reports-list" class="reports-list">
+                                <!-- Reports will be loaded dynamically -->
+                            </div>
+                        </div>
+                        
+                        <!-- My Rescues Tab -->
+                        <div id="profile-rescues" class="profile-tab-content">
+                            <h3>My Rescues</h3>
+                            <div id="user-rescues-list" class="rescues-list">
+                                <!-- Rescues will be loaded dynamically -->
+                            </div>
+                        </div>
+                        
+                        <!-- Rewards Tab -->
+                        <div id="profile-rewards" class="profile-tab-content">
+                            <h3>My Rewards</h3>
+                            <div class="rewards-container">
+                                <div class="reward-card">
+                                    <div class="reward-icon">🏆</div>
+                                    <h4>First Rescue</h4>
+                                    <p>Completed your first animal rescue</p>
+                                    <div class="reward-status earned">Earned</div>
+                                </div>
+                                <div class="reward-card">
+                                    <div class="reward-icon">⭐</div>
+                                    <h4>Five Star Helper</h4>
+                                    <p>Achieved a 5-star rating</p>
+                                    <div class="reward-status not-earned">Not Earned</div>
+                                </div>
+                                <div class="reward-card">
+                                    <div class="reward-icon">🐾</div>
+                                    <h4>Animal Savior</h4>
+                                    <p>Helped 10 animals</p>
+                                    <div class="reward-status not-earned">Not Earned</div>
+                                </div>
+                                <div class="reward-card">
+                                    <div class="reward-icon">💝</div>
+                                    <h4>Community Hero</h4>
+                                    <p>Helped 50 animals</p>
+                                    <div class="reward-status not-earned">Not Earned</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About Us</h3>
+                    <p>Footprints connects people who find injured animals with nearby volunteers and veterinarians who can help.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#" id="footer-home-link">Home</a></li>
+                        <li><a href="#" id="footer-report-link">Report Animal</a></li>
+                        <li><a href="#" id="footer-firstaid-link">First Aid Guide</a></li>
+                        <li><a href="#" id="footer-login-link">Login/Register</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <p>Email: info@animalrescue.org</p>
+                    <p>Phone: +91-8532825920</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Footprints. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/amazon-cognito-identity-js@5.2.9/dist/amazon-cognito-identity.min.js"></script>
+    <script src="https://sdk.amazonaws.com/js/aws-sdk-2.1052.0.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
